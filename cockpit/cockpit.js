@@ -7,6 +7,10 @@ import {
 } from '/engine/telemetry.js';
 
 const $ = (selector) => document.querySelector(selector);
+const relayToken = new URLSearchParams(location.search).get('token')
+  ?? localStorage.getItem('rimscope-token') ?? '';
+if (relayToken) localStorage.setItem('rimscope-token', relayToken);
+const authHeaders = relayToken ? { 'x-rimscope-token': relayToken } : {};
 const MAP_FIELDS = [
   ['steering', 'Steering axis'],
   ['throttle', 'Throttle axis'],
@@ -212,7 +216,7 @@ async function relay(frame) {
   try {
     await fetch('/api/frame', {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...authHeaders },
       body: JSON.stringify(frame),
       keepalive: true,
     });
@@ -315,7 +319,7 @@ function bind() {
     profile = validateProfile({ ...profile, id, name });
     const res = await fetch('/api/profiles', {
       method: 'PUT',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', ...authHeaders },
       body: JSON.stringify(profile),
     });
     $('#profile-msg').textContent = res.ok ? `Profil "${name}" tersimpan.` : 'Gagal menyimpan profil.';
@@ -333,7 +337,7 @@ function bind() {
     }
   });
   $('#profile-delete').addEventListener('click', async () => {
-    await fetch(`/api/profiles/${$('#profile-list').value}`, { method: 'DELETE' });
+    await fetch(`/api/profiles/${$('#profile-list').value}`, { method: 'DELETE', headers: authHeaders });
     refreshProfiles();
   });
   $('#preset-list').innerHTML = PRESETS.map(
