@@ -2,7 +2,7 @@
 
 ![RimScope](brand/wordmark.svg)
 
-[English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
+[English](#english) · [Bahasa Indonesia](#bahasa-indonesia) · [中文](#中文)
 
 ---
 
@@ -175,6 +175,90 @@ npm test
 
 ---
 
-## License / Lisensi
+## 中文
+
+在 OBS 里显示方向盘、踏板和换挡杆输入的叠加层。
+本地运行，不需要 OBS 插件，也不用安装任何依赖。
+
+### 运行
+
+需要 Node.js 20+。
+
+```bash
+npm start
+```
+
+打开 cockpit 页面做映射和校准：
+
+```text
+http://127.0.0.1:41737/cockpit
+```
+
+OBS 浏览器源地址：
+
+```text
+http://127.0.0.1:41737/hud?theme=orbit
+```
+
+OBS 里用 800 x 600、60 FPS。HUD 背景是透明的。
+直播时不要关 cockpit 标签页，它负责读取方向盘输入。
+
+还没有方向盘？先试演示模式：
+
+```text
+http://127.0.0.1:41737/hud?theme=orbit&demo=1
+```
+
+### 功能
+
+- 通过 Gamepad API 读取方向盘、踏板、换挡杆或手柄
+- Learn 映射：点一下，动轴或按按钮就行
+- 方向盘校准（左、中、右）和踏板校准
+- 死区、expo 曲线和平滑
+- 单轴合并踏板可以拆开
+- 4 种 HUD 主题：orbit、cluster、minimal、broadcast
+- 输入轨迹、踏板峰值、档位、手刹
+- 配置文件可保存、导出、导入
+- 录制会话，导出 CSV/JSON
+- 演示模式和不用 cockpit 的直连模式
+
+### 工作方式
+
+```text
+方向盘 -> cockpit（浏览器） -> 本地 relay -> OBS 里的 HUD
+```
+
+cockpit 在浏览器里读输入，relay 用 SSE 把帧发给 HUD。
+全部在 `127.0.0.1` 本地运行，数据不会出去。
+
+```text
+bin/       入口
+engine/    遥测计算、配置文件、演示驱动
+relay/     本地服务器 + SSE
+cockpit/   设置和采集页面
+hud/       OBS 叠加层
+brand/     logo
+spec/      测试
+handbook/  架构和 OBS 设置说明
+```
+
+### 设置
+
+可选，通过环境变量：
+
+- `RIMSCOPE_HOST` 默认 `127.0.0.1`
+- `RIMSCOPE_PORT` 默认 `41737`
+- `RIMSCOPE_TOKEN` 绑定到 localhost 以外时锁定写接口
+- `RIMSCOPE_DATA` 配置文件存放目录
+
+### 测试
+
+```bash
+npm test
+```
+
+---
+
+## License / Lisensi / 许可证
 
 MIT © 2026 KiZakiXD
