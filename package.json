@@ -1,0 +1,28 @@
+{
+  "author": "KiZakiXD",
+  "bin": {
+    "rimscope": "bin/rimscope.mjs"
+  },
+  "description": "Live wheel, pedal and shifter telemetry for OBS overlays. Local-first, zero dependencies, no plugin.",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "sim-racing",
+    "telemetry",
+    "obs",
+    "overlay",
+    "steering-wheel",
+    "gamepad"
+  ],
+  "license": "MIT",
+  "name": "rimscope",
+  "scripts": {
+    "check": "node --check bin/rimscope.mjs && node --check relay/hub.js && node --check cockpit/cockpit.js && node --check hud/hud.js && node --test \"spec/*.spec.mjs\"",
+    "dev": "node --watch bin/rimscope.mjs",
+    "start": "node bin/rimscope.mjs",
+    "test": "node --test \"spec/*.spec.mjs\""
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="RimScope monogram">
+  <rect width="128" height="128" rx="28" fill="#000000"/>
+  <text x="64" y="66" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-size="48" font-weight="800" letter-spacing="-4" fill="#ffffff">RS</text>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <circle cx="64" cy="94" r="15"/>
+    <path d="M64 94 L52 87 M64 94 L76 87 M64 94 L64 107"/>
+  </g>
+  <circle cx="64" cy="94" r="3.5" fill="#ffffff"/>
+</svg>

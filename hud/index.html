@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RimScope HUD</title>
+<link rel="icon" href="/brand/mark.svg">
+<link rel="stylesheet" href="/hud/hud.css">
+</head>
+<body>
+<main id="stage" data-theme="orbit">
+  <section class="rim-wrap" aria-label="Steering">
+    <svg id="rim" viewBox="0 0 240 240" role="img" aria-label="Steering wheel">
+      <circle class="rim-ring" cx="120" cy="120" r="96"/>
+      <circle class="rim-track" cx="120" cy="120" r="96"/>
+      <g id="rim-rotor">
+        <path class="spoke" d="M120 120 L52 82 M120 120 L188 82 M120 120 L120 198"/>
+        <circle class="hub" cx="120" cy="120" r="24"/>
+        <path class="top-marker" d="M120 16 v26"/>
+      </g>
+      <text id="angle" x="120" y="128" text-anchor="middle">0°</text>
+    </svg>
+    <div class="steer-scale"><span>L</span><div class="steer-bar"><i id="steer-fill"></i><b></b></div><span>R</span></div>
+  </section>
+
+  <section class="pedals" aria-label="Pedals">
+    <div class="pedal throttle"><label>THR</label><div class="track"><i id="thr-fill"></i><em id="thr-peak"></em></div><output id="thr-val">0%</output></div>
+    <div class="pedal brake"><label>BRK</label><div class="track"><i id="brk-fill"></i><em id="brk-peak"></em></div><output id="brk-val">0%</output></div>
+    <div class="pedal clutch"><label>CLT</label><div class="track"><i id="clt-fill"></i><em id="clt-peak"></em></div><output id="clt-val">0%</output></div>
+  </section>
+
+  <section class="cluster" aria-label="Gear and status">
+    <div class="gear-box"><small>GEAR</small><strong id="gear">N</strong></div>
+    <div class="flags">
+      <span id="handbrake" class="flag">HANDBRAKE</span>
+      <span id="stale" class="flag warn" hidden>NO SIGNAL</span>
+      <span id="source" class="flag dim">RELAY</span>
+    </div>
+    <canvas id="trace" width="360" height="84" aria-label="Input trace"></canvas>
+  </section>
+</main>
+<script type="module" src="/hud/hud.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" role="img" aria-label="RimScope">
+  <rect width="560" height="180" rx="32" fill="#000000"/>
+  <g fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round">
+    <circle cx="92" cy="90" r="44"/>
+    <path d="M92 90 L58 70 M92 90 L126 70 M92 90 L92 128"/>
+    <path d="M77 49 A44 44 0 0 1 107 49" stroke-width="13"/>
+  </g>
+  <circle cx="92" cy="90" r="9" fill="#ffffff"/>
+  <text x="162" y="104" font-family="Inter, Arial, Helvetica, sans-serif" font-size="76" font-weight="800" letter-spacing="-3" fill="#ffffff">RimScope</text>
+  <text x="166" y="142" font-family="Inter, Arial, Helvetica, sans-serif" font-size="19" font-weight="600" letter-spacing="8" fill="#ffffff" opacity="0.62">TELEMETRY HUD</text>
+</svg>

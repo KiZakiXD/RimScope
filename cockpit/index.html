@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RimScope Cockpit</title>
+<link rel="icon" href="/brand/mark.svg">
+<link rel="stylesheet" href="/cockpit/cockpit.css">
+</head>
+<body>
+<header>
+  <img src="/brand/mark.svg" alt="" width="44" height="44">
+  <div>
+    <h1>RimScope <span>Cockpit</span></h1>
+    <p>Telemetri roda &amp; pedal untuk overlay stream — tanpa plugin, tanpa cloud.</p>
+  </div>
+  <div class="status"><i id="relay-dot"></i><span id="relay-text">Relay…</span></div>
+</header>
+
+<main>
+  <section class="card wide">
+    <h2>1 · Perangkat</h2>
+    <p class="hint">Colok wheel / pedal / shifter, lalu tekan tombol atau putar roda sekali supaya browser mengenalinya.</p>
+    <div class="row">
+      <select id="device" aria-label="Pilih perangkat"></select>
+      <button id="demo-toggle" type="button">Mode demo: mati</button>
+      <span id="fps" class="pill">0 fps</span>
+      <span id="frame-age" class="pill">—</span>
+    </div>
+    <div id="raw" class="raw"></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Mapping</h2>
+    <p class="hint">Klik <b>Learn</b>, lalu gerakkan axis / tekan tombol yang dimaksud.</p>
+    <div id="mapping"></div>
+    <label class="check"><input type="checkbox" id="combined"> Pedal gabungan (throttle &amp; brake satu axis)</label>
+    <label class="check"><input type="checkbox" id="invert"> Balik arah steering</label>
+  </section>
+
+  <section class="card">
+    <h2>3 · Kalibrasi &amp; rasa</h2>
+    <div class="cal-grid">
+      <span>Steering</span>
+      <button data-cal="steering.min" type="button">Kiri penuh</button>
+      <button data-cal="steering.centre" type="button">Tengah</button>
+      <button data-cal="steering.max" type="button">Kanan penuh</button>
+      <span>Throttle</span>
+      <button data-cal="throttle.rest" type="button">Lepas</button>
+      <button data-cal="throttle.full" type="button">Injak penuh</button><i></i>
+      <span>Brake</span>
+      <button data-cal="brake.rest" type="button">Lepas</button>
+      <button data-cal="brake.full" type="button">Injak penuh</button><i></i>
+      <span>Clutch</span>
+      <button data-cal="clutch.rest" type="button">Lepas</button>
+      <button data-cal="clutch.full" type="button">Injak penuh</button><i></i>
+    </div>
+    <label>Range roda
+      <select id="range">
+        <option>270</option><option>360</option><option>540</option><option>720</option>
+        <option selected>900</option><option>1080</option><option>1440</option>
+      </select>°
+    </label>
+    <label>Dead zone <input id="deadzone" type="range" min="0" max="0.3" step="0.005"><output id="deadzone-val"></output></label>
+    <label>Expo <input id="expo" type="range" min="0" max="1" step="0.01"><output id="expo-val"></output></label>
+    <label>Smoothing <input id="smoothing" type="range" min="0" max="1" step="0.01"><output id="smoothing-val"></output></label>
+  </section>
+
+  <section class="card">
+    <h2>4 · Profil</h2>
+    <div class="row">
+      <select id="profile-list" aria-label="Profil tersimpan"></select>
+      <button id="profile-load" type="button">Muat</button>
+      <button id="profile-delete" type="button">Hapus</button>
+    </div>
+    <div class="row">
+      <input id="profile-name" placeholder="Nama profil, mis. GT3 malam">
+      <button id="profile-save" type="button" class="primary">Simpan profil</button>
+    </div>
+    <div class="row">
+      <select id="preset-list" aria-label="Preset"></select>
+      <button id="preset-apply" type="button">Pakai preset</button>
+    </div>
+    <div class="row">
+      <button id="profile-export" type="button">Export JSON</button>
+      <label class="file-btn">Import JSON<input id="profile-import" type="file" accept="application/json" hidden></label>
+    </div>
+    <p id="profile-msg" class="hint"></p>
+  </section>
+
+  <section class="card">
+    <h2>5 · HUD untuk OBS</h2>
+    <label>Tema
+      <select id="theme">
+        <option value="orbit">Orbit</option>
+        <option value="cluster">Cluster</option>
+        <option value="minimal">Minimal</option>
+        <option value="broadcast">Broadcast</option>
+      </select>
+    </label>
+    <label>Warna aksen <input id="accent" type="color" value="#b6f09c"></label>
+    <label class="check"><input type="checkbox" id="show-trace" checked> Tampilkan trace input</label>
+    <label class="check"><input type="checkbox" id="show-labels" checked> Tampilkan label</label>
+    <div class="row">
+      <input id="hud-url" readonly>
+      <button id="copy-url" type="button" class="primary">Copy URL</button>
+    </div>
+    <p class="hint">Di OBS: <b>Sources → + → Browser</b>, paste URL, ukuran <b>800 × 600</b>, FPS 60. Latar HUD transparan.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Preview live</h2>
+    <iframe id="preview" title="Preview HUD" width="800" height="600"></iframe>
+  </section>
+
+  <section class="card wide">
+    <h2>Rekam sesi</h2>
+    <div class="row">
+      <button id="record-toggle" type="button">Mulai rekam</button>
+      <button id="record-csv" type="button" disabled>Download CSV</button>
+      <button id="record-json" type="button" disabled>Download JSON</button>
+      <span id="record-summary" class="pill">Belum ada sesi</span>
+    </div>
+    <p class="hint">Skor smoothness, peak pedal dan jumlah shift dihitung lokal dari frame yang terekam.</p>
+  </section>
+</main>
+
+<footer>RimScope 1.0 · jalan lokal di 127.0.0.1 · data tidak keluar dari mesin ini</footer>
+<script type="module" src="/cockpit/cockpit.js"></script>
+</body>
+</html>
