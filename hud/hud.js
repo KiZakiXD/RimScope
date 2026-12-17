@@ -1,4 +1,3 @@
-import { demoFrame } from '/engine/demo.js';
 import { normalizeFrame } from '/engine/telemetry.js';
 import { defaultProfile } from '/engine/profile.js';
 
@@ -79,13 +78,7 @@ setInterval(() => {
   if (performance.now() - lastFrameAt > 2000) el('#stale').hidden = false;
 }, 500);
 
-if (params.get('demo') === '1') {
-  const loop = () => {
-    render(demoFrame(performance.now()));
-    requestAnimationFrame(loop);
-  };
-  loop();
-} else if (params.get('input') === 'direct') {
+if (params.get('input') === 'direct') {
   // Direct mode: HUD reads the Gamepad API itself (no cockpit needed).
   const profile = defaultProfile();
   let gear = 'N';

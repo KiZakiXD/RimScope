@@ -27,7 +27,7 @@ with zero dependencies on either side. The cockpit posts frames with
 
 **One shared engine.** `engine/` is pure JavaScript with no DOM or network
 access. The cockpit imports it for capture, the HUD imports it for direct
-mode and demo mode, the relay imports it to validate incoming frames, and
+mode, the relay imports it to validate incoming frames, and
 the test suite imports it directly. One implementation of calibration,
 filtering and gear detection — no drift between copies.
 

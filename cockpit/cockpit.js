@@ -1,4 +1,3 @@
-import { demoFrame } from '/engine/demo.js';
 import { PRESETS, defaultProfile, validateProfile } from '/engine/profile.js';
 import {
   OneEuroFilter,
@@ -17,7 +16,6 @@ const MAP_FIELDS = [
 ];
 
 let profile = loadLocalProfile();
-let demo = false;
 let gear = 'N';
 let lastSent = null;
 let lastSentAt = 0;
@@ -193,7 +191,7 @@ function readControls() {
 function renderRaw(pad) {
   const box = $('#raw');
   if (!pad) {
-    box.innerHTML = '<div><b>STATUS</b>Menunggu perangkat / demo</div>';
+    box.innerHTML = '<div><b>STATUS</b>Menunggu perangkat</div>';
     return;
   }
   const axes = pad.axes
@@ -228,9 +226,7 @@ function captureLoop() {
   const pad = currentPad();
   pollLearn(pad);
   let frame = null;
-  if (demo) {
-    frame = demoFrame(performance.now());
-  } else if (pad) {
+  if (pad) {
     frame = normalizeFrame(
       { axes: [...pad.axes], buttons: pad.buttons, timestamp: performance.now() },
       profile,
@@ -289,10 +285,6 @@ function bind() {
   for (const id of ['combined', 'invert', 'range', 'deadzone', 'expo', 'smoothing', 'theme', 'accent', 'show-trace', 'show-labels']) {
     $(`#${id}`).addEventListener('input', readControls);
   }
-  $('#demo-toggle').addEventListener('click', () => {
-    demo = !demo;
-    $('#demo-toggle').textContent = `Mode demo: ${demo ? 'nyala' : 'mati'}`;
-  });
   document.querySelectorAll('[data-cal]').forEach((button) => {
     button.addEventListener('click', () => {
       const pad = currentPad();

@@ -20,5 +20,5 @@ npm start       # relay on 127.0.0.1:41737
 ```
 
 For input or visual changes, say in the pull request: what hardware you
-tested (or demo mode), which theme, and attach a screenshot or short clip
+tested, which theme, and attach a screenshot or short clip
 for HUD changes.

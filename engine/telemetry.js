@@ -200,7 +200,7 @@ export function sanitizeFrame(input) {
     buttons: Array.isArray(input.buttons)
       ? input.buttons.filter((n) => Number.isInteger(n) && n >= 0 && n < 64).slice(0, 32)
       : [],
-    source: ['gamepad', 'demo', 'direct'].includes(input.source) ? input.source : 'gamepad',
+    source: ['gamepad', 'direct'].includes(input.source) ? input.source : 'gamepad',
   };
 }
 

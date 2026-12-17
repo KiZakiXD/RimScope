@@ -5,7 +5,7 @@
 - Gamepad-API capture for any HID wheel / pedals / shifter / gamepad
 - Learn mapping, three-point steering + pedal calibration
 - Dead zone, expo, One Euro smoothing, combined-pedal splitting
-- Relay with SSE fan-out, direct mode, deterministic demo driver
+- Relay with SSE fan-out, direct mode
 - Four HUD themes, peak-hold pedals, input trace, gear + handbrake
 - Versioned profiles with presets, export/import, atomic local storage
 - Session recording with smoothness score and CSV/JSON export

@@ -4,5 +4,5 @@
 
 - Rilis pertama
 - Cockpit buat mapping, kalibrasi, dan capture input
-- HUD OBS 4 tema, mode demo, mode direct
+- HUD OBS 4 tema, mode direct
 - Profil, rekam sesi, export CSV/JSON

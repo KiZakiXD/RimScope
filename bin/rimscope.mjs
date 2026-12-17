@@ -16,7 +16,6 @@ server.listen(port, host, () => {
   console.log('  RimScope — wheel & pedal telemetry for stream overlays');
   console.log(`  Cockpit (setup + capture) : ${base}/cockpit`);
   console.log(`  HUD for OBS Browser Source: ${base}/hud?theme=orbit`);
-  console.log(`  Demo HUD (no hardware)    : ${base}/hud?theme=orbit&demo=1`);
   console.log('');
   if (host !== '127.0.0.1' && host !== 'localhost') {
     console.log('  Warning: bound beyond localhost. Set RIMSCOPE_TOKEN before sharing this port.');

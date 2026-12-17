@@ -35,12 +35,6 @@ Use 800 x 600 at 60 FPS in OBS. The HUD background is transparent.
 Keep the cockpit tab open while streaming, it is the part that reads
 your wheel input.
 
-No wheel yet? Try the demo:
-
-```text
-http://127.0.0.1:41737/hud?theme=orbit&demo=1
-```
-
 ### Features
 
 - Reads wheel, pedals, shifter, or gamepad through the Gamepad API
@@ -52,7 +46,7 @@ http://127.0.0.1:41737/hud?theme=orbit&demo=1
 - Input trace, pedal peak hold, gear, handbrake
 - Profiles you can save, export, and import
 - Session recording with CSV/JSON export
-- Demo mode and direct mode without the cockpit
+- Direct mode without the cockpit
 
 ### How it works
 
@@ -65,7 +59,7 @@ the HUD over SSE. Everything stays on `127.0.0.1`.
 
 ```text
 bin/       entry point
-engine/    telemetry maths, profiles, demo driver
+engine/    telemetry maths and profiles
 relay/     local server + SSE
 cockpit/   setup and capture page
 hud/       OBS overlay
@@ -119,12 +113,6 @@ http://127.0.0.1:41737/hud?theme=orbit
 Di OBS pakai ukuran 800 x 600, 60 FPS. Background HUD transparan.
 Tab cockpit jangan ditutup pas stream, itu yang baca input wheel-nya.
 
-Belum punya wheel? Coba demo dulu:
-
-```text
-http://127.0.0.1:41737/hud?theme=orbit&demo=1
-```
-
 ### Fitur
 
 - Baca wheel, pedal, shifter, atau gamepad lewat Gamepad API
@@ -136,7 +124,7 @@ http://127.0.0.1:41737/hud?theme=orbit&demo=1
 - Trace input, peak pedal, gear, handbrake
 - Profil bisa disimpan, export, import
 - Rekam sesi, export CSV/JSON
-- Mode demo dan mode direct tanpa cockpit
+- Mode direct tanpa cockpit
 
 ### Cara kerja
 
@@ -149,7 +137,7 @@ Semua lokal di `127.0.0.1`, nggak ada data keluar.
 
 ```text
 bin/       entry point
-engine/    hitungan telemetri, profil, demo driver
+engine/    hitungan telemetri dan profil
 relay/     server lokal + SSE
 cockpit/   halaman setup dan capture
 hud/       overlay buat OBS
@@ -203,12 +191,6 @@ http://127.0.0.1:41737/hud?theme=orbit
 OBS 里用 800 x 600、60 FPS。HUD 背景是透明的。
 直播时不要关 cockpit 标签页，它负责读取方向盘输入。
 
-还没有方向盘？先试演示模式：
-
-```text
-http://127.0.0.1:41737/hud?theme=orbit&demo=1
-```
-
 ### 功能
 
 - 通过 Gamepad API 读取方向盘、踏板、换挡杆或手柄
@@ -220,7 +202,7 @@ http://127.0.0.1:41737/hud?theme=orbit&demo=1
 - 输入轨迹、踏板峰值、档位、手刹
 - 配置文件可保存、导出、导入
 - 录制会话，导出 CSV/JSON
-- 演示模式和不用 cockpit 的直连模式
+- 不用 cockpit 的直连模式
 
 ### 工作方式
 
@@ -233,7 +215,7 @@ cockpit 在浏览器里读输入，relay 用 SSE 把帧发给 HUD。
 
 ```text
 bin/       入口
-engine/    遥测计算、配置文件、演示驱动
+engine/    遥测计算和配置文件
 relay/     本地服务器 + SSE
 cockpit/   设置和采集页面
 hud/       OBS 叠加层

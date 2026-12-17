@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { demoFrame } from '../engine/demo.js';
 import { defaultProfile, migrateProfile, validateProfile } from '../engine/profile.js';
 import {
   OneEuroFilter,
@@ -101,20 +100,9 @@ test('sanitizeFrame rejects garbage and clamps the rest', () => {
 });
 
 test('frameChanged respects epsilon and gear changes', () => {
-  const a = demoFrame(1000);
+  const a = { steering: 0.2, throttle: 0.5, brake: 0, clutch: 0, handbrake: 0, gear: '3' };
   assert.equal(frameChanged(a, { ...a, steering: a.steering + 0.001 }), false);
   assert.equal(frameChanged(a, { ...a, gear: a.gear === '1' ? '2' : '1' }), true);
-});
-
-test('demo driver produces a plausible moving frame', () => {
-  const frames = Array.from({ length: 240 }, (_, i) => demoFrame(i * 100));
-  assert.ok(frames.some((f) => f.brake > 0.5));
-  assert.ok(frames.some((f) => f.throttle > 0.8));
-  assert.ok(new Set(frames.map((f) => f.gear)).size >= 3);
-  for (const f of frames) {
-    assert.ok(f.steering >= -1 && f.steering <= 1);
-    assert.ok(f.throttle >= 0 && f.throttle <= 1);
-  }
 });
 
 test('profile validation cleans input and migration upgrades v1', () => {
@@ -134,7 +122,7 @@ test('profile validation cleans input and migration upgrades v1', () => {
 test('session recorder summarises and exports CSV', () => {
   const recorder = new SessionRecorder();
   recorder.start();
-  for (let i = 0; i < 120; i += 1) recorder.push(demoFrame(i * 16));
+  for (let i = 0; i < 120; i += 1) recorder.push({ t: i * 16, steering: Math.sin(i / 9) * 0.4, angleDeg: 0, throttle: 0.7, brake: i % 30 === 0 ? 0.9 : 0, clutch: 0, handbrake: 0, gear: String(1 + (i % 4)) });
   const summary = recorder.stop();
   assert.equal(summary.frames, 120);
   assert.ok(summary.smoothness >= 0 && summary.smoothness <= 100);

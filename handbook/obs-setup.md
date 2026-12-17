@@ -15,8 +15,6 @@
 
 ## Tips
 
-- **No wheel yet?** Add `&demo=1` to the HUD URL to arrange your scene
-  with the synthetic driver, then remove it before going live.
 - **Two overlays, one capture.** Add the HUD twice with different themes;
   the relay fans frames out to every subscriber.
 - **Smaller footprint.** `&scale=0.6` shrinks the stage, or resize the
