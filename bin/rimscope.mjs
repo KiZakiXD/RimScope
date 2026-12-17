@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRelay } from '../relay/hub.js';
@@ -14,6 +15,7 @@ server.listen(port, host, () => {
   const base = `http://${host}:${port}`;
   console.log('');
   console.log('  RimScope — wheel & pedal telemetry for stream overlays');
+  console.log('  by @kizakixd · github.com/KiZakiXD · instagram @iamkizakixd');
   console.log(`  Cockpit (setup + capture) : ${base}/cockpit`);
   console.log(`  HUD for OBS Browser Source: ${base}/hud?theme=orbit`);
   console.log('');

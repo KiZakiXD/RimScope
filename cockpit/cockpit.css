@@ -1,3 +1,4 @@
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 :root{--bg:#070b16;--panel:#0e1526;--panel2:#111c33;--line:#22304d;--ink:#f1f5f9;--muted:#94a3b8;--accent:#b6f09c;--cyan:#7dd3fc}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(1000px 600px at 15% -10%,#16233f,var(--bg));color:var(--ink);font-family:Inter,ui-sans-system,system-ui,"Segoe UI",sans-serif}

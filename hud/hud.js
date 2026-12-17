@@ -1,3 +1,4 @@
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 import { normalizeFrame } from '/engine/telemetry.js';
 import { defaultProfile } from '/engine/profile.js';
 

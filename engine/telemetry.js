@@ -1,3 +1,4 @@
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 // RimScope telemetry core — shared by the studio, the overlay and the tests.
 // Pure functions only: no DOM, no network, no storage.
 

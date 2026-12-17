@@ -1,3 +1,4 @@
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { defaultProfile, validateProfile } from '../engine/profile.js';

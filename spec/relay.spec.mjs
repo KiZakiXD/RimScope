@@ -1,3 +1,4 @@
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 import assert from 'node:assert/strict';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';

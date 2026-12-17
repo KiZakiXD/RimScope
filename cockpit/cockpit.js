@@ -1,3 +1,4 @@
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 import { PRESETS, defaultProfile, validateProfile } from '/engine/profile.js';
 import {
   OneEuroFilter,

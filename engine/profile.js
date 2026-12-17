@@ -1,3 +1,4 @@
+/* RimScope — by @kizakixd (github.com/KiZakiXD · instagram @iamkizakixd) */
 // RimScope profile schema v2: mapping, calibration and overlay look in one file.
 
 export const PROFILE_VERSION = 2;
