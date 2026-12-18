@@ -244,3 +244,11 @@ npm test
 ## License / Lisensi / 许可证
 
 MIT © 2026 KiZakiXD
+
+---
+
+**Maintained by [@kizakixd](https://github.com/KiZakiXD)**
+
+[GitHub](https://github.com/KiZakiXD) ·
+[Instagram](https://instagram.com/iamkizakixd) ·
+[Telegram](https://t.me/kizakixd)

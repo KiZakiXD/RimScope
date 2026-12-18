@@ -15,7 +15,7 @@ server.listen(port, host, () => {
   const base = `http://${host}:${port}`;
   console.log('');
   console.log('  RimScope — wheel & pedal telemetry for stream overlays');
-  console.log('  by @kizakixd · github.com/KiZakiXD · instagram @iamkizakixd');
+  console.log('  maintained by @kizakixd');
   console.log(`  Cockpit (setup + capture) : ${base}/cockpit`);
   console.log(`  HUD for OBS Browser Source: ${base}/hud?theme=orbit`);
   console.log('');
